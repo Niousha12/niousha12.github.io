@@ -4,7 +4,8 @@ window.SITE_DATA = {
   links: [
     {label:'Google Scholar', url:'https://scholar.google.com/citations?user=5ugabKEAAAAJ&hl=en', icon:'♧'},
     {label:'GitHub', url:'https://github.com/Niousha12', icon:'⌘'},
-    {label:'LinkedIn', url:'https://www.linkedin.com/in/niousha-sadjadi-5b3a52270/', icon:'in'}
+    {label:'LinkedIn', url:'https://www.linkedin.com/in/niousha-sadjadi-5b3a52270/', icon:'in'},
+    {label:'Resume', url:'assets/Niousha_Sadjadi_Resume.pdf', icon:'▤'}
   ],
   researchInterests: [
     'Self-Supervised Learning',
@@ -15,9 +16,11 @@ window.SITE_DATA = {
     'Biodiversity Informatics'
   ],
   // Papers are sorted by year (newest first); papers from the same year keep the order below.
+  // Each paper shows a drawing chosen by art: 'dna', 'heatmap', 'protein' or 'network'.
+  // To use your own picture instead, add image:'assets/papers/barcodebert.png' to that paper.
   publications: [
     {
-      id:'barcodebert', year:2026, art:'dna',
+      id:'barcodebert', year:2026, art:'dna', image:'assets/papers/barcodebert.jpg',
       title:'BarcodeBERT: Transformers for Biodiversity Analyses',
       authors:'Pablo Millan Arias*, Niousha Sadjadi*, Monireh Safari, ZeMing Gong, Austin T. Wang, Joakim Bruslund Haurum, Iuliia Zarubiieva, Dirk Steinke, Lila Kari, Angel X. Chang, Scott C. Lowe, Graham W. Taylor (* equal contribution)',
       venue:'Bioinformatics Advances, 6(1), vbag054, 2026',
@@ -36,7 +39,7 @@ window.SITE_DATA = {
 }`
     },
     {
-      id:'signatures', year:2026, art:'heatmap',
+      id:'signatures', year:2026, art:'heatmap', image:'assets/papers/genomic-signatures.jpg',
       title:'Genome-wide Pervasiveness and Localized Variation of k-mer-based Genomic Signatures in Eukaryotes',
       authors:'Niousha Sadjadi, Camila P. E. de Souza, Gurjit S. Randhawa, Kathleen A. Hill, Lila Kari',
       venue:'Scientific Reports, 16, 19568, 2026',
@@ -54,22 +57,22 @@ window.SITE_DATA = {
 }`
     },
     {
-      id:'isoalign', year:2026, art:'protein',
+      id:'isoalign', year:2026, art:'protein', image:'assets/papers/isoalign.webp',
       title:'IsoAlign: Isoform-Aware DNA-Protein Alignment via Joint-Embedding Predictive Architectures',
-      authors:'Niousha Sadjadi, et al.',
-      venue:'Under review at ICLR 2027',
+      authors:'Niousha Sadjadi, Arman Seyed-Ahmadi, Tony Tu, Micaela Elisa Consens, Kerr Ding, Alif Munim, Lila Kari, Zehui Li, Barry B. Rubin, Bo Wang, Vallijah Subasri',
+      venue:'arXiv preprint, arXiv:2611.00241, 2026 · Under review at ICLR 2027',
       topics:['DNA–Protein','Multimodal Learning','Representation Learning','Foundation Models'],
-      description:'A multimodal DNA–protein representation learning framework using foundation models and Joint-Embedding Predictive Architectures (JEPA) for variant effect prediction.',
-      links:[],
-      bibtex:`@unpublished{sadjadi2026isoalign,
+      description:'A multimodal framework that uses Joint-Embedding Predictive Architectures (JEPA) to align DNA transcripts with their protein isoforms, improving genomic foundation models on tasks such as variant effect prediction.',
+      links:[{label:'arXiv',url:'https://arxiv.org/abs/2611.00241'}],
+      bibtex:`@article{sadjadi2026isoalign,
   title={IsoAlign: Isoform-Aware DNA-Protein Alignment via Joint-Embedding Predictive Architectures},
-  author={Sadjadi, Niousha and others},
-  year={2026},
-  note={Under review at ICLR 2027}
+  author={Sadjadi, Niousha and Seyed-Ahmadi, Arman and Tu, Tony and Consens, Micaela Elisa and Ding, Kerr and Munim, Alif and Kari, Lila and Li, Zehui and Rubin, Barry B. and Wang, Bo and Subasri, Vallijah},
+  journal={arXiv preprint arXiv:2611.00241},
+  year={2026}
 }`
     },
     {
-      id:'kmex', year:2026, art:'network',
+      id:'kmex', year:2026, art:'network', image:'assets/papers/kmex.webp',
       title:'KmeX: A Computational Tool Linking DNA Sequences and k-mer Frequency Profiles',
       authors:'Niousha Sadjadi, et al.',
       venue:'Manuscript in preparation',
@@ -83,7 +86,23 @@ window.SITE_DATA = {
 }`
     },
     {
-      id:'puzzleae', year:2020, art:'heatmap',
+      id:'mkd', year:2021, art:'network', image:'assets/papers/multiresolution-kd.jpg',
+      title:'Multiresolution Knowledge Distillation for Anomaly Detection',
+      authors:'Mohammadreza Salehi, Niousha Sadjadi, Soroosh Baselizadeh, Mohammad H. Rohban, Hamid R. Rabiee',
+      venue:'IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 14902–14912, 2021',
+      topics:['Computer Vision','Anomaly Detection'],
+      description:'A multiresolution knowledge distillation framework for unsupervised image anomaly detection and localization, outperforming prior methods by 9.7% in AUROC on the MVTecAD benchmark.',
+      links:[{label:'Paper',url:'https://openaccess.thecvf.com/content/CVPR2021/papers/Salehi_Multiresolution_Knowledge_Distillation_for_Anomaly_Detection_CVPR_2021_paper.pdf'},{label:'arXiv',url:'https://arxiv.org/abs/2011.11108'},{label:'Code',url:'https://github.com/rohban-lab/Knowledge_Distillation_AD'}],
+      bibtex:`@inproceedings{salehi2021multiresolution,
+  title={Multiresolution Knowledge Distillation for Anomaly Detection},
+  author={Salehi, Mohammadreza and Sadjadi, Niousha and Baselizadeh, Soroosh and Rohban, Mohammad H. and Rabiee, Hamid R.},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={14902--14912},
+  year={2021}
+}`
+    },
+    {
+      id:'puzzleae', year:2020, art:'heatmap', image:'assets/papers/puzzle-ae.jpg',
       title:'Puzzle-AE: Novelty Detection in Images through Solving Puzzles',
       authors:'Mohammadreza Salehi, Ainaz Eftekhar*, Niousha Sadjadi*, Mohammad Hossein Rohban, Hamid R. Rabiee (* equal contribution)',
       venue:'arXiv preprint, arXiv:2008.12959, 2020',

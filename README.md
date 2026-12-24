@@ -16,8 +16,8 @@ You can also test locally by opening `index.html` in a browser. For the most rea
 - **Portrait:** add your photo as `assets/portrait.jpg`. The website automatically uses it instead of the placeholder. A portrait around 800×1000 pixels works well.
 - **Bio:** edit the two paragraphs in `index.html` under `id="about"`.
 - **Research interests:** edit `researchInterests` in `data.js`.
-- **Links:** update `links` in `data.js`.
-- **Publications:** edit `publications` in `data.js`. Add full author lists, correct venue/citation information, URLs, and BibTeX. Each paper has `topics` used by the filter system, and `art` set to `dna`, `heatmap`, `protein`, or `network` for a small scientific illustration. Papers sort newest first.
+- **Links:** update `links` in `data.js`. To update your resume, replace `assets/Niousha_Sadjadi_Resume.pdf`.
+- **Publications:** edit `publications` in `data.js`. Add full author lists, correct venue/citation information, URLs, and BibTeX. Each paper has `topics` used by the filter system, and `art` set to `dna`, `heatmap`, `protein`, or `network` for a small scientific illustration. To show your own picture instead, add `image` with its path, such as `assets/papers/barcodebert.png`. Papers sort newest first.
 - **Awards:** edit `awards` in `data.js`; add verified dates if desired.
 - **Posters:** add preview images to `assets/` and PDFs to `posters/`, then update the `preview` and `pdf` fields in `data.js`. A card opens a dialog once it has a preview or PDF. Set `type` to `Poster` or `Invited talk`.
 - **Beyond research:** edit `beyondDescription` and `interests` in `data.js`. To remove the section entirely, delete the `<section id="beyond"...` section from `index.html` and its navigation link.
@@ -31,7 +31,7 @@ Visitors can select any number of topic chips. By default, matching **any** sele
 
 - Portrait photo (`assets/portrait.jpg`).
 - Poster images or PDFs (`preview` and `pdf` in `data.js`).
-- Full author lists for IsoAlign and KmeX, and their status once published.
+- KmeX's full author list, and the status of IsoAlign and KmeX once published.
 
 ## Accessibility & privacy
 
