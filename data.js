@@ -1,6 +1,5 @@
 /* EDIT THIS FILE to update your website. */
 window.SITE_DATA = {
-  // Add assets/portrait.jpg to replace the placeholder automatically.
   links: [
     {label:'Google Scholar', url:'https://scholar.google.com/citations?user=5ugabKEAAAAJ&hl=en', icon:'♧'},
     {label:'GitHub', url:'https://github.com/Niousha12', icon:'⌘'},

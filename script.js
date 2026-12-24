@@ -13,7 +13,6 @@ $('#poster-grid').innerHTML=D.posters.map((p,i)=>`<li class="talk"><span class="
 $('#beyond-description').textContent=D.beyondDescription;
 $('#interests').innerHTML=D.interests.map(i=>`<div class="interest"><div class="interest-icon" aria-hidden="true">${esc(i.icon)}</div><div class="interest-name">${esc(i.name)}</div><div class="interest-detail">${esc(i.detail)}</div></div>`).join('');
 $('#year').textContent=new Date().getFullYear();
-const portrait=new Image();portrait.onload=()=>{if(portrait.naturalWidth){$('#portrait').src='assets/portrait.jpg';$('#portrait').alt='Portrait of Niousha Sadjadi';$('#portrait-note').hidden=true}};portrait.src='assets/portrait.jpg';
 const topics=[...new Set(D.publications.flatMap(p=>p.topics))].sort((a,b)=>a.localeCompare(b));let selected=new Set();
 const filters=$('#topic-filters');
 function renderFilters(){filters.innerHTML=topics.map(t=>`<button class="filter-chip" data-topic="${esc(t)}" aria-pressed="${selected.has(t)}">${esc(t)}</button>`).join('')}
@@ -24,7 +23,11 @@ filters.addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if
 $('#select-all').addEventListener('click',()=>{selected=new Set(topics);renderFilters();renderPapers()});$('#clear-filters').addEventListener('click',()=>{selected.clear();$('#pub-search').value='';renderFilters();renderPapers()});$('#pub-search').addEventListener('input',renderPapers);$('#match-mode').addEventListener('change',renderPapers);renderFilters();renderPapers();
 $('#copy-bibtex').addEventListener('click',async()=>{const value=visiblePapers().map(p=>p.bibtex).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(value);$('#copy-bibtex').textContent='Copied! ✓';setTimeout(()=>$('#copy-bibtex').textContent='Copy BibTeX for visible papers ↗',1800)}catch{window.prompt('Copy BibTeX:',value)}});
 $('#poster-grid').addEventListener('click',e=>{const b=e.target.closest('[data-poster]');if(!b)return;const p=D.posters[Number(b.dataset.poster)];$('#dialog-content').innerHTML=`<h2>${esc(p.title)}</h2><p>${esc(p.event)}</p>${p.preview?`<img class="dialog-preview" src="${esc(p.preview)}" alt="${esc(p.title)} poster preview">`:`<div class="dialog-placeholder">Poster preview coming soon. Add an image file in data.js to display it here.</div>`}<div class="dialog-actions">${p.pdf?`<a href="${esc(safeUrl(p.pdf))}" target="_blank" rel="noopener noreferrer">Open full poster PDF ↗</a>`:'Poster PDF will be available here once added.'}</div>`;$('#poster-dialog').showModal()});$('#close-dialog').addEventListener('click',()=>$('#poster-dialog').close());$('#poster-dialog').addEventListener('click',e=>{if(e.target===$('#poster-dialog'))$('#poster-dialog').close()});
-const stored=localStorage.getItem('niousha-theme');const initial=stored==='light'||stored==='dark'?stored:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');function setTheme(t){document.documentElement.dataset.theme=t;$('#theme-icon').textContent=t==='dark'?'☀':'☾';$('#theme-toggle').setAttribute('aria-label',`Switch to ${t==='dark'?'light':'dark'} theme`);localStorage.setItem('niousha-theme',t)}setTheme(initial);$('#theme-toggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+// Light is the default. Only a visitor's own click on the toggle is remembered.
+const THEME_KEY='niousha-theme-choice';
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme-icon').textContent=t==='dark'?'☀':'☾';$('#theme-toggle').setAttribute('aria-label',`Switch to ${t==='dark'?'light':'dark'} theme`)}
+setTheme(localStorage.getItem(THEME_KEY)==='dark'?'dark':'light');
+$('#theme-toggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);localStorage.setItem(THEME_KEY,t)});
 $('#menu-toggle').addEventListener('click',()=>{const nav=$('nav');const open=nav.classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open))});document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false')}));
 // Decorative DNA double helix at the top of the page. Colors are the four bases: A-T and C-G pairs.
 (()=>{
@@ -41,7 +44,7 @@ $('#menu-toggle').addEventListener('click',()=>{const nav=$('nav');const open=na
     const accent=rgb('--accent'),bg=rgb('--bg');
     // Solid blends rather than transparency, so overlapping strand pieces leave no dots.
     const shade=k=>`rgb(${accent.map((c,i)=>Math.round(c*k+bg[i]*(1-k))).join(',')})`;
-    const amp=w*.38,mid=w/2,turn=Math.PI*2/190; // one full twist every 190px
+    const amp=w*.38,mid=w/2,turn=Math.PI*2/160; // one full twist every 160px
     // side is 0 or PI: the two strands sit on opposite sides of the helix. z runs from -1 (back) to 1 (front).
     // The minus sign keeps the twist right-handed, like real DNA.
     const at=(y,side)=>{const a=y*turn-angle+side;return {x:mid-Math.sin(a)*amp,y,z:Math.cos(a)}};

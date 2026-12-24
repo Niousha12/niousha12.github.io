@@ -13,7 +13,7 @@ You can also test locally by opening `index.html` in a browser. For the most rea
 
 ## Customize your website
 
-- **Portrait:** add your photo as `assets/portrait.jpg`. The website automatically uses it instead of the placeholder. A portrait around 800×1000 pixels works well.
+- **Portrait:** replace `assets/portrait.jpg`. A portrait around 800×1000 pixels works well.
 - **Bio:** edit the two paragraphs in `index.html` under `id="about"`.
 - **Research interests:** edit `researchInterests` in `data.js`.
 - **Links:** update `links` in `data.js`. To update your resume, replace `assets/Niousha_Sadjadi_Resume.pdf`.
@@ -21,7 +21,7 @@ You can also test locally by opening `index.html` in a browser. For the most rea
 - **Awards:** edit `awards` in `data.js`; add verified dates if desired.
 - **Posters:** add preview images to `assets/` and PDFs to `posters/`, then update the `preview` and `pdf` fields in `data.js`. A title becomes clickable once it has a preview or PDF. Set `type` to `Poster` or `Invited talk`.
 - **Beyond research:** edit `beyondDescription` and `interests` in `data.js`. To remove the section entirely, delete the `<section id="beyond"...` section from `index.html` and its navigation link.
-- **Colors:** adjust the CSS variables at the top of `style.css`. Both light and dark themes are supported, and the visitor's selection is remembered.
+- **Colors:** adjust the CSS variables at the top of `style.css`. Light is the default theme; visitors can switch to dark, and their selection is remembered.
 
 ## Publication filtering
 
@@ -29,7 +29,6 @@ Visitors can select any number of topic chips. By default, matching **any** sele
 
 ## Still to add
 
-- Portrait photo (`assets/portrait.jpg`).
 - Poster images or PDFs (`preview` and `pdf` in `data.js`).
 - KmeX's full author list, and the status of IsoAlign and KmeX once published.
 
