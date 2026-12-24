@@ -134,5 +134,5 @@ window.SITE_DATA = {
     {type:'Poster',title:'BarcodeBERT: Transformers for Biodiversity Analysis',event:'Workshop on Self-Supervised Learning, NeurIPS 2023',preview:'',pdf:''}
   ],
   beyondDescription:'Outside research, I enjoy dancing, playing the piano, and swimming.',
-  interests:[{icon:'♡',name:'Dancing',detail:'Ballet and salsa'},{icon:'♪',name:'Piano',detail:'Playing music'},{icon:'≈',name:'Swimming',detail:'Time in the water'}]
+  interests:[{icon:'✦',name:'Dancing',detail:'Ballet and salsa'},{icon:'♪',name:'Piano',detail:'Playing music'},{icon:'≈',name:'Swimming',detail:'Time in the water'}]
 };
