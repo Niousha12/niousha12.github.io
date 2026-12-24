@@ -19,7 +19,7 @@ You can also test locally by opening `index.html` in a browser. For the most rea
 - **Links:** update `links` in `data.js`. To update your resume, replace `assets/Niousha_Sadjadi_Resume.pdf`.
 - **Publications:** edit `publications` in `data.js`. Add full author lists, correct venue/citation information, URLs, and BibTeX. Each paper has `topics` used by the filter system, and `art` set to `dna`, `heatmap`, `protein`, or `network` for a small scientific illustration. To show your own picture instead, add `image` with its path, such as `assets/papers/barcodebert.png`. Papers sort newest first.
 - **Awards:** edit `awards` in `data.js`; add verified dates if desired.
-- **Posters:** add preview images to `assets/` and PDFs to `posters/`, then update the `preview` and `pdf` fields in `data.js`. A card opens a dialog once it has a preview or PDF. Set `type` to `Poster` or `Invited talk`.
+- **Posters:** add preview images to `assets/` and PDFs to `posters/`, then update the `preview` and `pdf` fields in `data.js`. A title becomes clickable once it has a preview or PDF. Set `type` to `Poster` or `Invited talk`.
 - **Beyond research:** edit `beyondDescription` and `interests` in `data.js`. To remove the section entirely, delete the `<section id="beyond"...` section from `index.html` and its navigation link.
 - **Colors:** adjust the CSS variables at the top of `style.css`. Both light and dark themes are supported, and the visitor's selection is remembered.
 

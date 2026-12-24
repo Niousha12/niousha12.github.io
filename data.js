@@ -123,15 +123,15 @@ window.SITE_DATA = {
     {name:'David R. Cheriton Graduate Scholarship',organization:'University of Waterloo',date:'2022'},
     {name:'Provost Doctoral Entrance Award (PDEA) for Women',organization:'University of Waterloo',date:'2022'}
   ],
-  // To make a card open the poster, set preview to an image path and/or pdf to a PDF path.
+  // To make a title open the poster, set preview to an image path and/or pdf to a PDF path.
   // Examples: assets/poster-barcodebert.jpg, posters/barcodebert.pdf
   posters: [
-    {type:'Invited talk',title:'Inference with Genomic Pretrained Models',event:'Workshop on AI for Biodiversity Research, iBOL 2026',preview:'',pdf:'',art:'dna'},
-    {type:'Poster',title:'KmeX: Analysis and Visualization of Human k-mer-Based Genomic Signature',event:'American Society of Human Genetics (ASHG) 2026',preview:'',pdf:'',art:'heatmap'},
-    {type:'Invited talk',title:'Student-Led Session: AI and Visualization',event:'Environmental Mutagenesis and Genomics Society (EMGS) 2026',preview:'',pdf:'',art:'network'},
-    {type:'Poster',title:'KmeX: Interactive Analysis and Visualization of k-mer-Based Genomic Signatures',event:'Environmental Mutagenesis and Genomics Society (EMGS) 2026',preview:'',pdf:'',art:'heatmap'},
-    {type:'Poster',title:'KmeX: A Computational Tool Linking DNA Sequences and k-mer Frequency Profiles',event:'Unconventional Computation and Natural Computation (UCNC) 2026',preview:'',pdf:'',art:'network'},
-    {type:'Poster',title:'BarcodeBERT: Transformers for Biodiversity Analysis',event:'Workshop on Self-Supervised Learning, NeurIPS 2023',preview:'',pdf:'',art:'dna'}
+    {type:'Invited talk',title:'Inference with Genomic Pretrained Models',event:'Workshop on AI for Biodiversity Research, iBOL 2026',preview:'',pdf:''},
+    {type:'Poster',title:'KmeX: Analysis and Visualization of Human k-mer-Based Genomic Signature',event:'American Society of Human Genetics (ASHG) 2026',preview:'',pdf:''},
+    {type:'Invited talk',title:'Student-Led Session: AI and Visualization',event:'Environmental Mutagenesis and Genomics Society (EMGS) 2026',preview:'',pdf:''},
+    {type:'Poster',title:'KmeX: Interactive Analysis and Visualization of k-mer-Based Genomic Signatures',event:'Environmental Mutagenesis and Genomics Society (EMGS) 2026',preview:'',pdf:''},
+    {type:'Poster',title:'KmeX: A Computational Tool Linking DNA Sequences and k-mer Frequency Profiles',event:'Unconventional Computation and Natural Computation (UCNC) 2026',preview:'',pdf:''},
+    {type:'Poster',title:'BarcodeBERT: Transformers for Biodiversity Analysis',event:'Workshop on Self-Supervised Learning, NeurIPS 2023',preview:'',pdf:''}
   ],
   beyondDescription:'Outside research, I enjoy dancing, playing the piano, and swimming.',
   interests:[{icon:'✦',name:'Dancing',detail:'Ballet and salsa'},{icon:'♪',name:'Piano',detail:'Playing music'},{icon:'≈',name:'Swimming',detail:'Time in the water'}]

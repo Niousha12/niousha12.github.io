@@ -9,7 +9,7 @@ $('#research-tags').innerHTML=D.researchInterests.map(t=>`<span class="tag">${es
 $('#awards-list').innerHTML=D.awards.map(a=>`<article class="award"><div class="award-icon" aria-hidden="true">✧</div><div class="award-name">${esc(a.name)}</div><div class="award-meta">${esc(a.organization)}${a.date?' · '+esc(a.date):''}</div></article>`).join('');
 const posterHasFile=p=>Boolean(p.preview||p.pdf);
 $('#poster-hint').hidden=!D.posters.some(posterHasFile);
-$('#poster-grid').innerHTML=D.posters.map((p,i)=>{const open=posterHasFile(p);const body=`<div class="poster-image">${p.preview?`<img src="${esc(p.preview)}" alt="${esc(p.title)} poster thumbnail" loading="lazy">`:svgArt(p.art)}</div><div class="poster-info"><div class="poster-type">${esc(p.type)}</div><div class="poster-title">${esc(p.title)}${open?' ↗':''}</div><div class="poster-event">${esc(p.event)}</div></div>`;return open?`<button class="poster" data-poster="${i}" aria-label="View ${esc(p.title)}">${body}</button>`:`<article class="poster">${body}</article>`}).join('');
+$('#poster-grid').innerHTML=D.posters.map((p,i)=>`<li class="talk"><span class="talk-type">${esc(p.type)}</span><div><h3 class="talk-title">${posterHasFile(p)?`<button data-poster="${i}">${esc(p.title)} ↗</button>`:esc(p.title)}</h3><p class="talk-event">${esc(p.event)}</p></div></li>`).join('');
 $('#beyond-description').textContent=D.beyondDescription;
 $('#interests').innerHTML=D.interests.map(i=>`<div class="interest"><div class="interest-icon" aria-hidden="true">${esc(i.icon)}</div><div class="interest-name">${esc(i.name)}</div><div class="interest-detail">${esc(i.detail)}</div></div>`).join('');
 $('#year').textContent=new Date().getFullYear();
