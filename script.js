@@ -26,3 +26,37 @@ $('#copy-bibtex').addEventListener('click',async()=>{const value=visiblePapers()
 $('#poster-grid').addEventListener('click',e=>{const b=e.target.closest('[data-poster]');if(!b)return;const p=D.posters[Number(b.dataset.poster)];$('#dialog-content').innerHTML=`<h2>${esc(p.title)}</h2><p>${esc(p.event)}</p>${p.preview?`<img class="dialog-preview" src="${esc(p.preview)}" alt="${esc(p.title)} poster preview">`:`<div class="dialog-placeholder">Poster preview coming soon. Add an image file in data.js to display it here.</div>`}<div class="dialog-actions">${p.pdf?`<a href="${esc(safeUrl(p.pdf))}" target="_blank" rel="noopener noreferrer">Open full poster PDF ↗</a>`:'Poster PDF will be available here once added.'}</div>`;$('#poster-dialog').showModal()});$('#close-dialog').addEventListener('click',()=>$('#poster-dialog').close());$('#poster-dialog').addEventListener('click',e=>{if(e.target===$('#poster-dialog'))$('#poster-dialog').close()});
 const stored=localStorage.getItem('niousha-theme');const initial=stored==='light'||stored==='dark'?stored:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');function setTheme(t){document.documentElement.dataset.theme=t;$('#theme-icon').textContent=t==='dark'?'☀':'☾';$('#theme-toggle').setAttribute('aria-label',`Switch to ${t==='dark'?'light':'dark'} theme`);localStorage.setItem('niousha-theme',t)}setTheme(initial);$('#theme-toggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $('#menu-toggle').addEventListener('click',()=>{const nav=$('nav');const open=nav.classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open))});document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false')}));
+// Decorative DNA double helix at the top of the page. Colors are the four bases: A-T and C-G pairs.
+(()=>{
+  const canvas=$('#dna'),ctx=canvas&&canvas.getContext('2d');if(!ctx)return;
+  const BASES={A:'#4fae8c',T:'#e0a55a',C:'#5a9bd8',G:'#a886d6'},PAIR={A:'T',T:'A',C:'G',G:'C'},SEQ='ATGCGTACCTGAAGCTTGCA';
+  const still=matchMedia('(prefers-reduced-motion:reduce)');
+  let visible=true,frame=0,last=0,angle=.6;
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w)return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.lineCap='round';
+    const css=getComputedStyle(document.documentElement),rgb=v=>css.getPropertyValue(v).trim().match(/[\da-f]{2}/gi).map(x=>parseInt(x,16));
+    const accent=rgb('--accent'),bg=rgb('--bg');
+    // Solid blends rather than transparency, so overlapping strand pieces leave no dots.
+    const shade=k=>`rgb(${accent.map((c,i)=>Math.round(c*k+bg[i]*(1-k))).join(',')})`;
+    const amp=w*.38,mid=w/2,turn=Math.PI*2/190; // one full twist every 190px
+    // side is 0 or PI: the two strands sit on opposite sides of the helix. z runs from -1 (back) to 1 (front).
+    // The minus sign keeps the twist right-handed, like real DNA.
+    const at=(y,side)=>{const a=y*turn-angle+side;return {x:mid-Math.sin(a)*amp,y,z:Math.cos(a)}};
+    const parts=[];
+    for(const side of [0,Math.PI])for(let y=-4;y<h+4;y+=4){const p=at(y,side),q=at(y+4.5,side);parts.push({z:p.z,paint(){ctx.globalAlpha=1;ctx.strokeStyle=shade(.4+.3*(p.z+1));ctx.lineWidth=2.6+1.3*(p.z+1);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}})}
+    const rungs=Math.round(h/17);
+    for(let i=0;i<rungs;i++){const base=SEQ[i%SEQ.length],y=(i+.5)*h/rungs,p=at(y,0),q=at(y,Math.PI);
+      for(const [end,b] of [[p,base],[q,PAIR[base]]])parts.push({z:end.z*.5,paint(){ctx.globalAlpha=.5+.22*(end.z+1);ctx.strokeStyle=BASES[b];ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(end.x,end.y);ctx.lineTo(mid+(end.x-mid)*.08,y);ctx.stroke()}});
+    }
+    parts.sort((a,b)=>a.z-b.z).forEach(p=>p.paint());ctx.globalAlpha=1;
+  }
+  function tick(now){frame=0;if(now-last>32){angle+=Math.min(now-last,100)*.00045;last=now;draw()}run()}
+  function run(){if(!frame&&visible&&!still.matches)frame=requestAnimationFrame(tick)}
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(canvas);
+  new ResizeObserver(draw).observe(canvas);
+  new MutationObserver(draw).observe(document.documentElement,{attributeFilter:['data-theme']});
+  draw();run();
+})();
